@@ -1,3 +1,15 @@
+# IMPORTANT NOTE!!
+
+If you get the following error: 
+"Traceback (most recent call last):
+  File "/workspaces/Human-vs-ML-Project/_______/_________.py", line __, in <module>
+    from data.fetch_data import _________(load_ckd_data)
+ModuleNotFoundError: No module named 'data'"
+
+Run the following command in bash or python: 
+
+export PYTHONPATH=$PYTHONPATH:$(pwd)/..
+
 # Human vs Machine Learning Project
 
 This project challenges you to explore the differences between human-designed algorithms and machine learning models. You will first create a human algorithm (pseudo-code) to classify data based on features, then translate that algorithm into Python. Next, you will train a K-Nearest Neighbors (KNN) classifier on the same dataset and compare your results. Finally, you will record a short screen-share with narration explaining your methods and observations.
@@ -18,7 +30,7 @@ You may work alone or with a partner. You may choose to work with the provided P
 ---
 
 **Team Members:**  
-- Name 1  
+- Lennon Farmer  
 - Name 2 (if applicable)  
 
 **Dataset Used:**  
@@ -31,65 +43,80 @@ You may work alone or with a partner. You may choose to work with the provided P
 (e.g. species, survival, diagnosis)
 
 **Features Used:**  
-- Feature 1  
-- Feature 2  
-- Feature 3
+- al
+- pcv
+- bgr
 
-**[Video Review](https://)**
+
+**VIDEO LINK BELOW**
+**[Video Review](https://drive.google.com/file/d/14q4E1uJ8A-sojrG5FgFrZcQPCBzE7kea/view?usp=sharing)**
 
 ## Human Algorithm
 
 ### Pseudo-Code
 ```text
-Write your human decision rules here.
+IF bgr > 150:
+CHRONIC KIDNEY DISEASE
+
+ELIF pcv < 40:
+CHRONIC KIDNEY DISEASE
+
+ELIF al > 0:
+CHRONIC KIDNEY DISEASE
+
+ELSE:
+NO chronic kidney disease
 ```
 
-When examining the data and visualizations, we focused on the features ___ and ___ because ___.
+When examining the data and visualizations, we focused on the features AL and PCV because both are strong indicators of ckd.
 
-The plots/tables suggested a possible threshold for ___, and we considered values above or below this point to see how they might relate to ___.
+The plots/tables suggested a possible threshold for al/pcv, and we considered values above or below this point to see how they might relate to chronic kidney disease.
 
-From the summary tables and visualizations, it appeared that ___ could influence classification, which led us to ___ in our decision rules.
+From the summary tables and visualizations, it appeared that al/pcv could influence classification, which led us to utilize them in our decision rules.
 
 ### Confusion Matrix
 
-Accuracy: ?
+Accuracy: 95.83%
 
-| Actual \ Predicted | Class 1 | Class 2 | Class 3 |
-|-------------------|---------|---------|---------|
-| **Class 1**       |         |         |         |
-| **Class 2**       |         |         |         |
-| **Class 3**       |         |         |         |
+| Actual \ Predicted|   ckd   | notckd  |
+|-------------------|---------|---------|
+| **  ckd  **       |    11   |   2     |         
+| **notckd **       |    0    |   35    |         
 
-One example where our algorithm worked well is when the inputs were ___, leading to a correct prediction of ___ because ___.
+![alt text](human_model_training_results.png)
 
-An example where the algorithm did not perform as expected is when the inputs were ___, resulting in a prediction of ___ instead of ___, which may have happened because ___.
 
-These examples of success and failure highlight patterns in the data or limitations in our rules, such as ___.
+One example where our algorithm worked well is when the inputs were al = 2, leading to a correct prediction of ckd because al > 0.
 
-<img width="315" height="334" alt="image" src="https://github.com/user-attachments/assets/23ee1e49-da76-47c2-97b8-c8fbcbef179c" />
+An example where the algorithm did not perform as expected is when the inputs were pcv = 57, resulting in a prediction of notckd instead of ckd, which may have happened because if pcv >= 40, return notckd.
+
+These examples of success and failure highlight patterns in the data or limitations in our rules, such as outliers in dataset trends.
+
+<img width="315" height="334" alt="image" src="" />
 
 ## Machine Learning Model
 
-We chose a value of k = ___ after comparing model performance across different values of k and observing that ___.
+We chose a value of k = 43 after comparing model performance across different values of k and observing that 43 results in a 100% accuracy.
 
-When analyzing the outputs and metrics, we noticed that changing k affected ___, which influenced our final choice.
+When analyzing the outputs and metrics, we noticed that changing k affected its ability to accurately classify ckd, which influenced our final choice.
 
-Based on the results shown in the tables or visualizations, k = ___ best matched our goals for model performance because ___.
+Based on the results shown in the tables or visualizations, k = 43 best matched our goals for model performance because it showed a high rate of accuracy compared to others.
 
 ### Confusion Matrix
 
-Accuracy: ?
+Accuracy: 100%
 
-| Actual \ Predicted | Class 1 | Class 2 | Class 3 |
-|-------------------|---------|---------|---------|
-| **Class 1**       |         |         |         |
-| **Class 2**       |         |         |         |
-| **Class 3**       |         |         |         |
+|Actual \ Predicted |   ckd   | notckd  |
+|-------------------|---------|---------|
+| **ckd**           |    13   |    0    |
+| **notckd**        |    0    |    35   |
 
-The table/visualization shows a clear pattern where the model predicts ___ when ___, indicating a strong relationship between these features.
+![alt text](knn_model_test_results.png)
 
-The confusion matrix reveals that the model most often confuses ___ with ___, suggesting these classes have similar feature values.
+The table/visualization shows a clear pattern where the model predicts ckd when al > 0, indicating a strong relationship between these features.
 
-Compared to the human algorithm, the KNN model shows different behavior when ___, as seen in the ___ visualization.
+The confusion matrix reveals that the model most often confuses N/A with N/A, suggesting these classes have similar feature values.
 
-<img width="315" height="334" alt="image" src="https://github.com/user-attachments/assets/199ae59d-3470-40c6-9669-60e62b211619" />
+Compared to the human algorithm, the KNN model shows different behavior when pcv > 40, as seen in the human vs ml visualization.
+
+<img width="315" height="334" alt="image" src="" />
