@@ -34,13 +34,13 @@ You may work alone or with a partner. You may choose to work with the provided P
 - Name 2 (if applicable)  
 
 **Dataset Used:**  
-(e.g. Penguins, Iris, Titanic, etc.)
+Chronic Kidney Disease
 
 **Source:**  
-(UCI / Kaggle / Provided dataset)
+UCI (https://archive.ics.uci.edu/dataset/336/)
 
 **Target Variable (What we are predicting):**  
-(e.g. species, survival, diagnosis)
+ckd vs notckd
 
 **Features Used:**  
 - al
